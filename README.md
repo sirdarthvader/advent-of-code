@@ -34,3 +34,11 @@ pnpm typecheck
 
 - TS: each `partN.ts` exports `solve(input: string)`.
 - C: each `partN.c` defines `long long solve(char *input)` and calls `aoc_run` from `include/aoc.h`.
+
+## 2024
+
+2024 predates this setup: TypeScript only, each solution is a standalone script.
+
+```sh
+pnpm tsx 2024/day01/solution1.ts
+```

@@ -10,5 +10,7 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["scripts", "20*/**/*.ts"]
+  "include": ["scripts", "20*/**/*.ts"],
+  // 2024 predates this setup (TS only, standalone CommonJS scripts, looser config)
+  "exclude": ["2024"]
 }
