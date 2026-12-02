@@ -1,0 +1,4 @@
+node_modules/
+build/
+# AoC asks that puzzle inputs not be shared publicly
+20*/**/input*.txt

@@ -1,0 +1,15 @@
+{
+  "name": "aoc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "day": "tsx scripts/run.ts",
+    "new": "tsx scripts/new-day.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
