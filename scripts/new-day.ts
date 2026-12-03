@@ -2,15 +2,17 @@
 //   -> scaffolds <year>/dayNN/ with part1/part2 in TS and C, plus input.txt
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 
-const [year, day] = process.argv.slice(2);
-if (!year || !day) {
-  console.error("Usage: pnpm new <year> <day>");
+// pnpm passes a literal "--" through (`pnpm run new -- 2026 2`), so drop it.
+const [year, day] = process.argv.slice(2).filter((a) => a !== "--");
+if (!year || !day || !/^\d+$/.test(year) || !/^\d+$/.test(day)) {
+  console.error("Usage: pnpm new <year> <day>   e.g. pnpm new 2026 2");
   process.exit(1);
 }
 
-const dir = new URL(`../${year}/day${day.padStart(2, "0")}/`, import.meta.url);
+const folder = `${year}/day${day.padStart(2, "0")}`;
+const dir = new URL(`../${folder}/`, import.meta.url);
 if (existsSync(dir)) {
-  console.error(`${dir.pathname} already exists`);
+  console.error(`${folder} already exists. Run it with: pnpm day ${year} ${day}`);
   process.exit(1);
 }
 
@@ -39,4 +41,4 @@ for (const part of ["part1", "part2"]) {
   writeFileSync(new URL(`${part}.c`, dir), cTemplate);
 }
 writeFileSync(new URL("input.txt", dir), "");
-console.log(`Created ${dir.pathname}`);
+console.log(`Created ${folder}/. Paste your input into ${folder}/input.txt, then run: pnpm day ${year} ${day}`);
